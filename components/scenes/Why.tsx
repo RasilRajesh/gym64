@@ -8,14 +8,14 @@ import { business } from "@/lib/config";
 const facilityIcons = [ShowerHead, Toilet];
 
 const poses = [
-  { rx: 0.35, ry: -0.3, rz: -0.35, key: "#ffd0a0" },
-  { rx: 0.1, ry: -0.95, rz: 0.15, key: "#ff9d5c" },
-  { rx: 0.6, ry: 0.5, rz: 0.4, key: "#ffe6cc" },
-  { rx: 0.25, ry: -0.5, rz: -0.15, key: "#ffffff" },
+  { rx: 0.35, ry: -0.3, rz: -0.35 },
+  { rx: 0.1, ry: -0.95, rz: 0.15 },
+  { rx: 0.6, ry: 0.5, rz: 0.4 },
+  { rx: 0.25, ry: -0.5, rz: -0.15 },
 ];
 
-/** Panel mood, in order: dark, light, dark, ember orange. */
-const themes = ["dark", "light", "dark", "ember"] as const;
+/** Panel mood, in order: charcoal, near-black, charcoal, lime. */
+const themes = ["panel", "midnight", "panel", "lime"] as const;
 
 export default function Why() {
   const root = useRef<HTMLElement>(null);
@@ -41,16 +41,16 @@ export default function Why() {
       </div>
       <div data-stack>
         {reasons.map((r, i) => {
-          const theme = themes[i] ?? "dark";
-          const dark = theme === "dark";
+          const theme = themes[i] ?? "panel";
+          const lime = theme === "lime";
           return (
             <article
               key={r.title[0]}
               data-zone
               className={`panel h-[100svh] min-h-[560px] overflow-hidden border-t ${
-                dark ? "border-[var(--rule)] bg-panel text-bone"
-                : theme === "light" ? "on-bone border-midnight/15 bg-bone text-midnight"
-                : "on-ember border-midnight/25 bg-ember text-midnight"
+                lime ? "on-lime border-midnight/25 bg-lime text-midnight"
+                : theme === "panel" ? "border-[var(--rule)] bg-panel text-bone"
+                : "border-[var(--rule)] bg-midnight text-bone"
               }`}
             >
               <div className="panel-body grid12 h-full origin-top grid-rows-[1fr_auto] pb-12 pt-24 lg:grid-rows-1">
@@ -58,7 +58,7 @@ export default function Why() {
                   <h3 data-keepclear className="display w-fit text-[clamp(2.75rem,7.4vw,8.5rem)]">
                     {r.title.map((part) => <span key={part} className="block">{part}</span>)}
                   </h3>
-                  <p data-keepclear className={`mt-6 max-w-md ${dark ? "text-mist" : "text-midnight/75"}`}>{r.line}</p>
+                  <p data-keepclear className={`mt-6 max-w-md ${lime ? "text-midnight/75" : "text-mist"}`}>{r.line}</p>
                   {i === 0 && (
                     <ul data-keepclear className="label mt-8 flex w-fit gap-6 border-t border-[var(--rule)] pt-4 text-mist">
                       {business.facilities.map((f, n) => {
@@ -68,7 +68,7 @@ export default function Why() {
                     </ul>
                   )}
                 </div>
-                <div className="slot col-span-12 row-start-1 h-full min-h-0 lg:col-span-5 lg:col-start-8" data-slot data-rx={poses[i].rx} data-ry={poses[i].ry} data-rz={poses[i].rz} data-key={poses[i].key} data-power={2 + i * 0.4} data-rim={theme === "ember" ? 1.5 : 3} />
+                <div className="slot col-span-12 row-start-1 h-full min-h-0 lg:col-span-5 lg:col-start-8" data-slot data-rx={poses[i].rx} data-ry={poses[i].ry} data-rz={poses[i].rz} data-key="#ffffff" data-power={2 + i * 0.4} data-rim={lime ? 1.5 : 3} />
               </div>
             </article>
           );

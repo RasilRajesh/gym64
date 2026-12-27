@@ -19,7 +19,7 @@ type PhotoProps = {
  */
 export default function Photo({ src, alt, sizes, className = "", position, priority }: PhotoProps) {
   const [failed, setFailed] = useState(false);
-  const name = src.split("/").pop() ?? src;
+  const name = (src.split("/").pop() ?? src).split("?")[0];
 
   if (failed) {
     return (
@@ -28,7 +28,7 @@ export default function Photo({ src, alt, sizes, className = "", position, prior
         role="img"
         aria-label={`Photo placeholder for ${name}`}
       >
-        <ImageOff size={22} aria-hidden="true" className="text-ember" />
+        <ImageOff size={22} aria-hidden="true" className="text-lime" />
         <span className="label hidden text-bone/70 sm:block">Photo coming soon</span>
         <span className="photo-tag label max-w-full truncate px-2 py-1 text-[0.65rem] tracking-[0.16em]">{name}</span>
       </div>

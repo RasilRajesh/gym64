@@ -53,7 +53,7 @@ export default function Experience() {
             <h2 id="experience-title" className="display text-[clamp(2.25rem,5vw,5rem)]">Built for your<br />next level</h2>
           </div>
         </div>
-        <div className="slot absolute bottom-[4svh] right-[var(--gutter)] h-[12svh] w-[40vw] md:w-[22vw] motion-reduce:hidden" data-slot data-rx="0.2" data-ry="0.45" data-rz="-0.18" data-key="#ffb070" data-power="3" data-rim="3" />
+        <div className="slot absolute bottom-[4svh] right-[var(--gutter)] h-[12svh] w-[40vw] md:w-[22vw] motion-reduce:hidden" data-slot data-rx="0.2" data-ry="0.45" data-rz="-0.18" data-key="#ffffff" data-power="3" data-rim="3" />
         {gallery.layers.map((l, i) => (
           <div key={l.image} className={`layer clip absolute top-0 translate-y-[120svh] motion-reduce:relative motion-reduce:left-0 motion-reduce:right-0 motion-reduce:w-full motion-reduce:translate-y-0 ${layerPos[i]}`}>
             <Photo src={l.image} alt={l.alt} sizes="(min-width: 768px) 30vw, 52vw" className="object-cover" position="50% 45%" />

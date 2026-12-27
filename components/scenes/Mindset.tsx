@@ -19,8 +19,8 @@ export default function Mindset() {
       gsap.fromTo("[data-keepclear]", { opacity: 0 }, { opacity: 1, ease: "none", scrollTrigger: { ...reveal, start: "top 22%" } });
       gsap.fromTo(".photo", { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", ease: "none", scrollTrigger: { trigger: root.current, start: "top 62%", end: "top top", scrub: true } });
       gsap.fromTo(".photo-img", { scale: 1.2, yPercent: 4 }, { scale: 1, yPercent: -3, ease: "none", scrollTrigger: { trigger: root.current, start: "top 62%", end: "bottom bottom", scrub: true } });
-      gsap.fromTo(".word", { color: "#988e7c" }, {
-        color: "#0b1026", ease: "none", stagger: 0.1,
+      gsap.fromTo(".word", { color: "#5f665f" }, {
+        color: "#f5f5f0", ease: "none", stagger: 0.1,
         scrollTrigger: { trigger: root.current, start: "top 10%", end: "42% top", scrub: true },
       });
       // separate, hold with labels, reassemble
@@ -38,8 +38,8 @@ export default function Mindset() {
   }, { scope: root });
 
   return (
-    <section ref={root} id="mindset" className="scene scene-mindset on-bone bg-bone text-midnight" aria-labelledby="mindset-title" data-zone>
-      <div className="sticky-frame flex flex-col bg-[radial-gradient(90%_90%_at_70%_42%,#fbf7ef,var(--color-bone))] px-[var(--gutter)] lg:grid lg:grid-cols-12 lg:content-center lg:gap-x-8">
+    <section ref={root} id="mindset" className="scene scene-mindset bg-panel text-bone" aria-labelledby="mindset-title" data-zone>
+      <div className="sticky-frame flex flex-col bg-[radial-gradient(90%_90%_at_70%_42%,#1b211b,var(--color-panel))] px-[var(--gutter)] lg:grid lg:grid-cols-12 lg:content-center lg:gap-x-8">
         <span className="numeral absolute bottom-6 left-[var(--gutter)] hidden lg:block" aria-hidden="true">02</span>
         <div className="shrink-0 pt-24 lg:col-span-5 lg:self-center lg:pt-0">
           <h2 id="mindset-title" data-keepclear className="display w-fit text-[clamp(2.75rem,5.4vw,6.5rem)]">
@@ -49,8 +49,8 @@ export default function Mindset() {
               </span>
             ))}
           </h2>
-          <p data-keepclear className="mt-6 max-w-md text-midnight/70">GYM64 is a fitness destination built around strength, movement, performance and a supportive training environment. Sixty-four minutes under load starts in your head. Four habits carry you through it.</p>
-          <ul data-keepclear className="label mt-6 hidden gap-x-6 gap-y-2 text-midnight/70 motion-reduce:flex motion-reduce:flex-wrap">
+          <p data-keepclear className="mt-6 max-w-md text-mist">GYM64 is a fitness destination built around strength, movement, performance and a supportive training environment. Sixty-four minutes under load starts in your head. Four habits carry you through it.</p>
+          <ul data-keepclear className="label mt-6 hidden gap-x-6 gap-y-2 text-mist motion-reduce:flex motion-reduce:flex-wrap">
             {pillars.map((p) => <li key={p}>{p}</li>)}
           </ul>
           <p className="sr-only">The four pillars are {pillars.join(", ")}.</p>
@@ -61,7 +61,7 @@ export default function Mindset() {
               <Photo src={mindsetImage} alt="Athlete gripping a loaded barbell, chalk on hands" sizes="(min-width: 1024px) 52vw, 100vw" className="object-cover" position="50% 35%" />
             </div>
           </div>
-          <div className="slot absolute inset-[3%] motion-reduce:hidden" data-slot data-rx="0.25" data-ry="-0.35" data-rz="0.5" data-rz-narrow="1.45" data-key="#ffd6b0" data-power="1.5" data-rim="3.2" />
+          <div className="slot absolute inset-[3%] motion-reduce:hidden" data-slot data-rx="0.25" data-ry="-0.35" data-rz="0.5" data-rz-narrow="1.45" data-key="#ffffff" data-power="1.5" data-rim="3.2" />
         </div>
       </div>
     </section>

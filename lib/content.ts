@@ -1,21 +1,24 @@
 /** Page copy and image paths. Every photo path lives in `images`. */
+/** Version tag on the photo URLs. Bump it to force a fresh copy after replacing a file. */
+const v = "?v=2";
+
 export const images = {
-  intro: "/images/intro.jpg",
-  crossfit: "/images/crossfit.jpg",
-  weights: "/images/weights.jpg",
-  personalTraining: "/images/personal-training.jpg",
-  aerobics: "/images/aerobics.jpg",
-  zumba: "/images/zumba.jpg",
-  dance: "/images/dance.jpg",
-  yoga: "/images/yoga.jpg",
-  nutrition: "/images/nutrition.jpg",
-  youth: "/images/youth.jpg",
-  adult: "/images/adult.jpg",
-  interiorWide: "/images/interior-wide.jpg",
-  equipment: "/images/equipment.jpg",
-  crossfitArea: "/images/crossfit-area.jpg",
-  group: "/images/group.jpg",
-  coaching: "/images/coaching.jpg",
+  intro: `/images/intro.jpg${v}`,
+  crossfit: `/images/crossfit.jpg${v}`,
+  weights: `/images/weights.jpg${v}`,
+  personalTraining: `/images/personal-training.jpg${v}`,
+  aerobics: `/images/aerobics.jpg${v}`,
+  zumba: `/images/zumba.jpg${v}`,
+  dance: `/images/dance.jpg${v}`,
+  yoga: `/images/yoga.jpg${v}`,
+  nutrition: `/images/nutrition.jpg${v}`,
+  youth: `/images/youth.jpg${v}`,
+  adult: `/images/adult.jpg${v}`,
+  interiorWide: `/images/interior-wide.jpg${v}`,
+  equipment: `/images/equipment.jpg${v}`,
+  crossfitArea: `/images/crossfit-area.jpg${v}`,
+  group: `/images/group.jpg${v}`,
+  coaching: `/images/coaching.jpg${v}`,
 } as const;
 
 export const nav = [

@@ -26,7 +26,7 @@ export default function Cta() {
   }, { scope: root });
 
   return (
-    <section ref={root} id="join" className="scene on-ember relative flex min-h-[100svh] flex-col overflow-hidden bg-ember text-midnight" data-zone aria-labelledby="cta-title">
+    <section ref={root} id="join" className="scene on-lime relative flex min-h-[100svh] flex-col overflow-hidden bg-lime text-midnight" data-zone aria-labelledby="cta-title">
       <span className="numeral absolute left-[var(--gutter)] top-24" aria-hidden="true">07</span>
       <div ref={body} className="flex flex-1 flex-col items-center px-[var(--gutter)] pb-16 pt-24 text-center">
         <div className="slot min-h-[30svh] w-[min(100%,760px)] flex-1" data-slot data-rx="0.22" data-ry="-0.4" data-rz="0" data-key="#ffffff" data-power="1.8" data-rim="2" data-drop />

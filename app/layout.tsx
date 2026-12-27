@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description: "GYM64 is a fitness community built around strength, performance, movement and consistency.",
 };
 
-export const viewport: Viewport = { themeColor: "#0B1026" };
+export const viewport: Viewport = { themeColor: "#090B0A" };
 
 /* Runs before first paint so repeat visits get the short preloader. */
 const visitScript = `try{var k="gym64-visited";if(sessionStorage.getItem(k))document.documentElement.dataset.visited="1";sessionStorage.setItem(k,"1")}catch(e){}`;

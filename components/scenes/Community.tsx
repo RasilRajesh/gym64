@@ -33,7 +33,7 @@ export default function Community() {
             <span className="numeral !text-[clamp(4rem,9vw,9rem)]" aria-hidden="true">06</span>
             <h2 id="community-title" className="display text-[clamp(2.25rem,5vw,5rem)]">More than<br />a workout</h2>
           </div>
-          <div className="slot col-span-12 h-[13svh] md:col-span-4 md:h-[17svh]" data-slot data-rx="0.35" data-ry="-0.6" data-rz="0.12" data-key="#ffcf9e" data-power="2.6" data-rim="2.5" />
+          <div className="slot col-span-12 h-[13svh] md:col-span-4 md:h-[17svh]" data-slot data-rx="0.35" data-ry="-0.6" data-rz="0.12" data-key="#ffffff" data-power="2.6" data-rim="2.5" />
         </div>
         <ul className="flex min-h-0 flex-1 flex-col">
           {business.values.map((v, i) => {

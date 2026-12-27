@@ -29,11 +29,11 @@ export default function Contact() {
           </dl>
         </div>
         <div className="col-span-12 flex flex-col gap-6 md:col-span-6 md:col-start-7">
-          <div className="slot h-36 md:h-44" data-slot data-rx="0.3" data-ry="-0.45" data-rz="0.05" data-key="#ffd2ad" data-power="1.1" data-rim="1.6" />
+          <div className="slot h-36 md:h-44" data-slot data-rx="0.3" data-ry="-0.45" data-rz="0.05" data-key="#ffffff" data-power="1.1" data-rim="1.6" />
           <div className="location-grid clip relative aspect-[4/3] bg-panel" role="img" aria-label="Abstract location panel. Location coming soon.">
-            <span className="pulse absolute left-[62%] top-[42%] size-3 rounded-full bg-ember" />
-            <span className="absolute left-0 right-0 top-[calc(42%+6px)] h-px bg-ember/25" />
-            <span className="absolute bottom-0 top-0 left-[calc(62%+6px)] w-px bg-ember/25" />
+            <span className="pulse absolute left-[62%] top-[42%] size-3 rounded-full bg-lime" />
+            <span className="absolute left-0 right-0 top-[calc(42%+6px)] h-px bg-lime/25" />
+            <span className="absolute bottom-0 top-0 left-[calc(62%+6px)] w-px bg-lime/25" />
             <p className="label absolute bottom-4 left-4 bg-panel px-2 py-1 text-mist">{business.location}</p>
           </div>
         </div>
@@ -44,7 +44,7 @@ export default function Contact() {
       <div className="label flex flex-col gap-2 border-t border-[var(--rule)] px-[var(--gutter)] py-6 text-mist md:flex-row md:justify-between">
         <p>{business.name}</p>
         <p>{business.imageNote}</p>
-        <a href="#top" className="flex min-h-11 items-center text-bone hover:text-ember md:min-h-0">Back to top</a>
+        <a href="#top" className="flex min-h-11 items-center text-bone hover:text-lime md:min-h-0">Back to top</a>
       </div>
     </footer>
   );

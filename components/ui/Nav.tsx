@@ -60,7 +60,7 @@ export default function Nav() {
 
   return (
     <>
-      <div ref={line} className="fixed inset-x-0 top-0 z-[55] h-0.5 origin-left scale-x-0 bg-ember" aria-hidden="true" />
+      <div ref={line} className="fixed inset-x-0 top-0 z-[55] h-0.5 origin-left scale-x-0 bg-lime" aria-hidden="true" />
       <header ref={bar} className="fixed inset-x-0 top-0 z-50 border-b border-transparent transition-colors duration-300 focus-within:!translate-y-0 data-solid:border-[var(--rule)] data-solid:bg-midnight/95">
         <div className="flex h-18 items-center justify-between gap-6 px-[var(--gutter)]">
           <a href="#top" className="display flex min-h-11 items-center text-3xl">{business.name}</a>
@@ -70,12 +70,12 @@ export default function Nav() {
           <nav aria-label="Main" className="ml-auto hidden lg:block">
             <ul className="flex gap-8">
               {nav.map((n) => (
-                <li key={n.href}><a href={n.href} className="label flex min-h-11 items-center text-bone hover:text-ember">{n.label}</a></li>
+                <li key={n.href}><a href={n.href} className="label flex min-h-11 items-center text-bone hover:text-lime">{n.label}</a></li>
               ))}
             </ul>
           </nav>
           <div className="ml-auto lg:ml-0">
-            <Magnetic><a href="#contact" className="btn btn-ember !min-h-11 !px-4">Let&apos;s Talk</a></Magnetic>
+            <Magnetic><a href="#contact" className="btn btn-lime !min-h-11 !px-4">Let&apos;s Talk</a></Magnetic>
           </div>
           <button ref={toggle} type="button" className="-ml-3 grid size-11 place-items-center lg:hidden" aria-expanded={open} aria-label="Open menu" onClick={() => setOpen(true)}>
             <Menu aria-hidden="true" />

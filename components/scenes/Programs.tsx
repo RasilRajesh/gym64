@@ -26,7 +26,7 @@ function Card({ p, i }: { p: (typeof programs)[number]; i: number }) {
       : side ? "flex flex-col justify-end gap-3 p-5 lg:w-[42%] lg:shrink-0"
       : `flex items-start gap-4 p-5 ${above ? "border-b" : "border-t"} border-[var(--rule)]`
     }>
-      <span className={`label text-ember ${side || over ? "" : "pt-2"}`}>{n}</span>
+      <span className={`label text-lime ${side || over ? "" : "pt-2"}`}>{n}</span>
       <div>
         <h3 className={`display ${over ? "text-[clamp(2.5rem,4.6vw,5rem)]" : side ? "text-[clamp(2rem,3.4vw,3.75rem)]" : spine ? "text-[clamp(1.5rem,1.8vw,2rem)]" : "text-[clamp(1.75rem,2.4vw,2.5rem)]"}`}>{p.name}</h3>
         <p className={`mt-1 text-[0.95rem] leading-relaxed ${over ? "text-bone" : "text-mist"}`}>{p.line}</p>
@@ -63,11 +63,11 @@ function Card({ p, i }: { p: (typeof programs)[number]; i: number }) {
         {!over && !above && !side && caption}
       </div>
       <span aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <motion.i variants={edge(0, "scaleX")} className="absolute left-0 top-0 h-px origin-left bg-ember" style={{ right: 22 }} />
-        <motion.i variants={edge(0.2, "scaleX")} className="absolute right-0 top-0 h-px w-[31px] origin-left bg-ember" style={{ rotate: 45, originX: 1, right: 0, top: 22 }} />
-        <motion.i variants={edge(0.24, "scaleY")} className="absolute bottom-0 right-0 w-px origin-top bg-ember" style={{ top: 22 }} />
-        <motion.i variants={edge(0.44, "scaleX")} className="absolute bottom-0 left-0 right-0 h-px origin-right bg-ember" />
-        <motion.i variants={edge(0.62, "scaleY")} className="absolute inset-y-0 left-0 w-px origin-bottom bg-ember" />
+        <motion.i variants={edge(0, "scaleX")} className="absolute left-0 top-0 h-px origin-left bg-lime" style={{ right: 22 }} />
+        <motion.i variants={edge(0.2, "scaleX")} className="absolute right-0 top-0 h-px w-[31px] origin-left bg-lime" style={{ rotate: 45, originX: 1, right: 0, top: 22 }} />
+        <motion.i variants={edge(0.24, "scaleY")} className="absolute bottom-0 right-0 w-px origin-top bg-lime" style={{ top: 22 }} />
+        <motion.i variants={edge(0.44, "scaleX")} className="absolute bottom-0 left-0 right-0 h-px origin-right bg-lime" />
+        <motion.i variants={edge(0.62, "scaleY")} className="absolute inset-y-0 left-0 w-px origin-bottom bg-lime" />
       </span>
     </motion.article>
   );
@@ -118,13 +118,13 @@ export default function Programs() {
             <span className="numeral !text-[clamp(4rem,9vw,9rem)]" aria-hidden="true">03</span>
             <h2 id="programs-title" className="display text-[clamp(2.25rem,5vw,5rem)]">Find your<br />strength</h2>
           </div>
-          <div className="slot col-span-3 h-24 md:col-span-4 md:col-start-9 md:h-32" data-slot data-rx="0.5" data-ry="-0.5" data-rz="-0.25" data-key="#ffc58a" data-power="2.6" data-rim="2" />
+          <div className="slot col-span-3 h-24 md:col-span-4 md:col-start-9 md:h-32" data-slot data-rx="0.5" data-ry="-0.5" data-rz="-0.25" data-key="#ffffff" data-power="2.6" data-rim="2" />
         </div>
         <ul ref={track} className="programs-track" data-keepclear>
           {programs.map((p, i) => <li key={p.name} style={{ "--w": p.width, "--inset": p.inset } as React.CSSProperties}><Card p={p} i={i} /></li>)}
         </ul>
         <div className="progress-rail mx-[var(--gutter)] mt-7 h-px shrink-0 bg-[var(--rule)]" aria-hidden="true">
-          <div className="progress h-px origin-left scale-x-0 bg-ember" />
+          <div className="progress h-px origin-left scale-x-0 bg-lime" />
         </div>
       </div>
     </section>
