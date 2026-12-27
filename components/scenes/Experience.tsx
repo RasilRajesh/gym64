@@ -1,16 +1,16 @@
 "use client";
 import { useRef } from "react";
-import Image from "next/image";
 import { gsap, useGSAP, MOTION } from "@/lib/gsap";
 import { gallery } from "@/lib/content";
+import Photo from "@/components/ui/Photo";
 
 const words = ["Lift", "Move", "Sweat", "Repeat"];
 const wordPos = ["top-[17svh] left-[4vw]", "top-[36svh] right-[6vw]", "top-[55svh] left-[12vw]", "top-[74svh] right-[3vw]"];
 const layerPos = [
-  "left-[6%] w-[44vw] md:w-[24vw] aspect-[3/4]",
-  "right-[8%] w-[52vw] md:w-[30vw] aspect-[4/3]",
-  "left-[34%] w-[40vw] md:w-[18vw] aspect-square",
-  "right-[22%] w-[46vw] md:w-[22vw] aspect-[3/4]",
+  "left-[6%] w-[44vw] md:w-[24vw] aspect-square",
+  "right-[8%] w-[52vw] md:w-[28vw] aspect-[3/4]",
+  "left-[34%] w-[40vw] md:w-[20vw] aspect-square",
+  "right-[20%] w-[46vw] md:w-[26vw] aspect-[4/3]",
 ];
 const speeds = [1.9, 2.5, 3.2, 2.2];
 
@@ -39,13 +39,13 @@ export default function Experience() {
   }, { scope: root });
 
   return (
-    <section ref={root} id="experience" className="scene scene-experience" aria-labelledby="experience-title">
+    <section ref={root} id="experience" className="scene scene-experience bg-midnight" aria-labelledby="experience-title">
       <div className="sticky-frame flex flex-col motion-reduce:gap-4 motion-reduce:px-[var(--gutter)] motion-reduce:py-24" data-zone>
         <div className="expand absolute inset-0 motion-reduce:relative motion-reduce:aspect-video">
           <div className="expand-img absolute inset-0">
-            <Image src={gallery.main} alt="Illustrative view of a training floor with a barbell under warm light" fill sizes="100vw" className="object-cover" />
+            <Photo src={gallery.main.image} alt={gallery.main.alt} sizes="100vw" className="object-cover" position="50% 50%" />
           </div>
-          <div className="shade absolute inset-0 bg-void opacity-0" />
+          <div className="shade absolute inset-0 bg-midnight opacity-0" />
         </div>
         <div className="intro absolute inset-x-0 top-20 px-[var(--gutter)] motion-reduce:static motion-reduce:order-first">
           <div data-keepclear className="flex w-fit items-end gap-4">
@@ -54,9 +54,9 @@ export default function Experience() {
           </div>
         </div>
         <div className="slot absolute bottom-[4svh] right-[var(--gutter)] h-[12svh] w-[40vw] md:w-[22vw] motion-reduce:hidden" data-slot data-rx="0.2" data-ry="0.45" data-rz="-0.18" data-key="#ffb070" data-power="3" data-rim="3" />
-        {gallery.layers.map((src, i) => (
-          <div key={src} className={`layer clip absolute top-0 translate-y-[120svh] motion-reduce:relative motion-reduce:left-0 motion-reduce:right-0 motion-reduce:aspect-video motion-reduce:w-full motion-reduce:translate-y-0 ${layerPos[i]}`}>
-            <Image src={src} alt="" fill sizes="(min-width: 768px) 30vw, 52vw" className="object-cover" />
+        {gallery.layers.map((l, i) => (
+          <div key={l.image} className={`layer clip absolute top-0 translate-y-[120svh] motion-reduce:relative motion-reduce:left-0 motion-reduce:right-0 motion-reduce:w-full motion-reduce:translate-y-0 ${layerPos[i]}`}>
+            <Photo src={l.image} alt={l.alt} sizes="(min-width: 768px) 30vw, 52vw" className="object-cover" position="50% 45%" />
           </div>
         ))}
         {words.map((w, i) => (

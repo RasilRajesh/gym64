@@ -8,10 +8,10 @@ const mono = localFont({ src: "./fonts/jetbrains.woff2", variable: "--font-jet",
 
 export const metadata: Metadata = {
   title: "GYM64 | CrossFit and fitness training",
-  description: "GYM64 is a CrossFit and fitness gym. Train harder. Move better. Become stronger.",
+  description: "GYM64 is a fitness community built around strength, performance, movement and consistency.",
 };
 
-export const viewport: Viewport = { themeColor: "#07080A" };
+export const viewport: Viewport = { themeColor: "#0B1026" };
 
 /* Runs before first paint so repeat visits get the short preloader. */
 const visitScript = `try{var k="gym64-visited";if(sessionStorage.getItem(k))document.documentElement.dataset.visited="1";sessionStorage.setItem(k,"1")}catch(e){}`;

@@ -86,9 +86,9 @@ const Dumbbell = forwardRef<DumbbellHandle, { low: boolean }>(function Dumbbell(
       const family = getComputedStyle(document.documentElement).getPropertyValue("--font-anton") || "Impact";
       const draw = () => {
         g.clearRect(0, 0, s, s);
-        g.strokeStyle = "rgba(242,239,232,0.55)"; g.lineWidth = 6;
+        g.strokeStyle = "rgba(243,237,227,0.6)"; g.lineWidth = 6;
         g.beginPath(); g.arc(s / 2, s / 2, s * 0.43, 0, Math.PI * 2); g.stroke();
-        g.fillStyle = "#e9e6de";
+        g.fillStyle = "#f3ede3";
         g.textAlign = "center"; g.textBaseline = "alphabetic";
         g.font = `${s * 0.52}px ${family}`;
         const m = g.measureText("64");
@@ -101,10 +101,10 @@ const Dumbbell = forwardRef<DumbbellHandle, { low: boolean }>(function Dumbbell(
     face.colorSpace = THREE.SRGBColorSpace;
 
     return {
-      steel: new THREE.MeshPhysicalMaterial({ color: "#c3c8cf", metalness: 1, roughness: 0.42, roughnessMap: brushed, anisotropy: low ? 0 : 0.6 }),
-      knurled: new THREE.MeshStandardMaterial({ color: "#aab0b8", metalness: 1, roughness: 0.38, bumpMap: knurlMap, bumpScale: 3 }),
-      iron: new THREE.MeshStandardMaterial({ color: "#30343b", metalness: 0.82, roughness: 0.56, envMapIntensity: 1.6, roughnessMap: cast, bumpMap: cast, bumpScale: 0.6 }),
-      volt: new THREE.MeshStandardMaterial({ color: "#c5ff35", emissive: "#c5ff35", emissiveIntensity: 0.55, metalness: 0.3, roughness: 0.35 }),
+      steel: new THREE.MeshPhysicalMaterial({ color: "#d5dae3", metalness: 1, roughness: 0.3, roughnessMap: brushed, anisotropy: low ? 0 : 0.6 }),
+      knurled: new THREE.MeshStandardMaterial({ color: "#c3c9d3", metalness: 1, roughness: 0.36, bumpMap: knurlMap, bumpScale: 3 }),
+      iron: new THREE.MeshStandardMaterial({ color: "#262c3a", metalness: 0.84, roughness: 0.5, envMapIntensity: 1.8, roughnessMap: cast, bumpMap: cast, bumpScale: 0.6 }),
+      ember: new THREE.MeshStandardMaterial({ color: "#ff5a1f", emissive: "#ff5a1f", emissiveIntensity: 0.75, metalness: 0.35, roughness: 0.3 }),
       mark: new THREE.MeshStandardMaterial({ map: face, transparent: true, metalness: 0.2, roughness: 0.5, polygonOffset: true, polygonOffsetFactor: -2 }),
       hex: PLATES.map((p) => hexGeometry(p.r, p.t, low ? 2 : 5)),
     };
@@ -160,7 +160,7 @@ const Dumbbell = forwardRef<DumbbellHandle, { low: boolean }>(function Dumbbell(
         <group key={side} ref={group(side < 0 ? 1 : 3)}>
           {cyl(0.42, 0.12, assets.steel, side * 0.93)}
           {cyl(0.31, 0.16, assets.steel, side * 0.8)}
-          <mesh position-x={side * 0.87} rotation-y={Math.PI / 2} material={assets.volt}>
+          <mesh position-x={side * 0.87} rotation-y={Math.PI / 2} material={assets.ember}>
             <torusGeometry args={[0.375, 0.024, 12, seg]} />
           </mesh>
         </group>

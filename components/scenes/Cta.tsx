@@ -1,6 +1,5 @@
 "use client";
 import { useRef } from "react";
-import { ArrowUp } from "lucide-react";
 import { gsap, ScrollTrigger, useGSAP, MOTION } from "@/lib/gsap";
 import { stage } from "@/lib/stage";
 import Magnetic from "@/components/ui/Magnetic";
@@ -27,18 +26,18 @@ export default function Cta() {
   }, { scope: root });
 
   return (
-    <section ref={root} id="join" className="scene relative flex min-h-[100svh] flex-col overflow-hidden" data-zone aria-labelledby="cta-title">
+    <section ref={root} id="join" className="scene on-ember relative flex min-h-[100svh] flex-col overflow-hidden bg-ember text-midnight" data-zone aria-labelledby="cta-title">
       <span className="numeral absolute left-[var(--gutter)] top-24" aria-hidden="true">07</span>
-      <div className="glow left-1/2 top-[34%] h-[70vmin] w-[120vmin] -translate-x-1/2 -translate-y-1/2" />
       <div ref={body} className="flex flex-1 flex-col items-center px-[var(--gutter)] pb-16 pt-24 text-center">
-        <div className="slot min-h-[30svh] w-[min(100%,760px)] flex-1" data-slot data-rx="0.22" data-ry="-0.4" data-rz="0" data-key="#ffe8cf" data-power="2.4" data-rim="3.5" data-drop />
+        <div className="slot min-h-[30svh] w-[min(100%,760px)] flex-1" data-slot data-rx="0.22" data-ry="-0.4" data-rz="0" data-key="#ffffff" data-power="1.8" data-rim="2" data-drop />
         <h2 id="cta-title" data-keepclear className="display mt-6 text-[clamp(2.75rem,8.5vw,9rem)]">
-          <span className="mask"><span className="cta-reveal inline-block">Your next level</span></span><br />
-          <span className="mask"><span className="cta-reveal inline-block">starts here</span></span>
+          <span className="mask"><span className="cta-reveal inline-block">Your stronger</span></span><br />
+          <span className="mask"><span className="cta-reveal inline-block">self starts here</span></span>
         </h2>
-        <p data-keepclear className="mt-5 text-steel">Take the first step towards a stronger you.</p>
-        <div data-keepclear className="mt-8">
-          <Magnetic><a href="#experience" className="btn btn-volt !min-h-16 !px-10">Explore the gym <ArrowUp size={16} aria-hidden="true" /></a></Magnetic>
+        <p data-keepclear className="mt-5 max-w-md text-midnight/75">Take the first step towards your fitness journey.</p>
+        <div data-keepclear className="mt-8 flex flex-wrap justify-center gap-4">
+          <Magnetic><a href="#contact" className="btn btn-ink !min-h-16 !px-10">Get started</a></Magnetic>
+          <Magnetic><a href="#contact" className="btn btn-ghost-ink !min-h-16 !px-10">Contact us</a></Magnetic>
         </div>
       </div>
     </section>

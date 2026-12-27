@@ -1,4 +1,23 @@
-/** Page copy and image paths. Swap the files in /public/images for real gym photos. */
+/** Page copy and image paths. Every photo path lives in `images`. */
+export const images = {
+  intro: "/images/intro.jpg",
+  crossfit: "/images/crossfit.jpg",
+  weights: "/images/weights.jpg",
+  personalTraining: "/images/personal-training.jpg",
+  aerobics: "/images/aerobics.jpg",
+  zumba: "/images/zumba.jpg",
+  dance: "/images/dance.jpg",
+  yoga: "/images/yoga.jpg",
+  nutrition: "/images/nutrition.jpg",
+  youth: "/images/youth.jpg",
+  adult: "/images/adult.jpg",
+  interiorWide: "/images/interior-wide.jpg",
+  equipment: "/images/equipment.jpg",
+  crossfitArea: "/images/crossfit-area.jpg",
+  group: "/images/group.jpg",
+  coaching: "/images/coaching.jpg",
+} as const;
+
 export const nav = [
   { label: "Home", href: "#top" },
   { label: "About", href: "#mindset" },
@@ -8,7 +27,7 @@ export const nav = [
 ];
 
 export const pillars = ["Strength", "Endurance", "Mobility", "Discipline"];
-export const mindsetImage = "/images/training.jpg";
+export const mindsetImage = images.intro;
 
 export type Program = {
   name: string;
@@ -26,21 +45,26 @@ export type Program = {
 };
 
 export const programs: Program[] = [
-  { name: "CrossFit", line: "Varied, high-intensity work that builds all-round fitness.", image: "/images/crossfit.jpg", layout: "over", width: "34vw", inset: "0 0 0 0", crop: { position: "50% 60%", scale: 1.05 }, wipe: "left", drift: "x" },
-  { name: "Weight Training", line: "Progressive loading with attention to clean technique.", image: "/images/weights.jpg", layout: "below", width: "26vw", inset: "7svh 0 0 0", crop: { position: "40% 55%", scale: 1.25 }, wipe: "up", drift: "y" },
-  { name: "Personal Training", line: "One-to-one coaching shaped around your goal.", image: "/images/personal.jpg", layout: "side", width: "46vw", inset: "0 0 9svh 0", crop: { position: "60% 45%", scale: 1.1 }, wipe: "left", drift: "x" },
-  { name: "Aerobics", line: "Rhythm-led cardio that keeps your heart working.", image: "/images/aerobics.jpg", layout: "above", width: "23vw", inset: "4svh 0 0 0", crop: { position: "50% 80%", scale: 1.15 }, wipe: "down", drift: "y" },
-  { name: "Zumba", line: "Latin-inspired dance moves at workout pace.", image: "/images/zumba.jpg", layout: "over", width: "38vw", inset: "0 0 5svh 0", crop: { position: "50% 55%", scale: 1.2 }, wipe: "right", drift: "x" },
-  { name: "Dance Fitness", line: "Learn the routine and forget you are exercising.", image: "/images/dance.jpg", layout: "spine", width: "28vw", inset: "8svh 0 0 0", crop: { position: "70% 50%", scale: 1.3 }, wipe: "up", drift: "x" },
-  { name: "Yoga", line: "Breath, balance and range of motion.", image: "/images/yoga.jpg", layout: "above", width: "30vw", inset: "0 0 2svh 0", crop: { position: "50% 45%", scale: 1 }, wipe: "down", drift: "y" },
-  { name: "Youth Sports", line: "Movement skills and confidence for young athletes.", image: "/images/youth.jpg", layout: "below", width: "24vw", inset: "0 0 10svh 0", crop: { position: "60% 60%", scale: 1.15 }, wipe: "left", drift: "x" },
-  { name: "Adult Sports", line: "Games and drills that keep grown-ups quick and competitive.", image: "/images/adult.jpg", layout: "side", width: "44vw", inset: "6svh 0 0 0", crop: { position: "50% 35%", scale: 1.1 }, wipe: "right", drift: "y" },
-  { name: "Nutrition Consulting", line: "Practical food habits that support your training.", image: "/images/nutrition.jpg", layout: "spine", width: "30vw", inset: "0 0 4svh 0", crop: { position: "50% 65%", scale: 1.1 }, wipe: "up", drift: "y" },
+  { name: "CrossFit", line: "Varied, high-intensity work that builds all-round fitness.", image: images.crossfit, layout: "over", width: "34vw", inset: "0 0 0 0", crop: { position: "50% 35%", scale: 1.05 }, wipe: "left", drift: "x" },
+  { name: "Weight Training", line: "Progressive loading with attention to clean technique.", image: images.weights, layout: "below", width: "26vw", inset: "7svh 0 0 0", crop: { position: "50% 55%", scale: 1.1 }, wipe: "up", drift: "y" },
+  { name: "Personal Training", line: "One-to-one coaching shaped around your goal.", image: images.personalTraining, layout: "side", width: "46vw", inset: "0 0 9svh 0", crop: { position: "55% 40%", scale: 1.05 }, wipe: "left", drift: "x" },
+  { name: "Aerobics", line: "Rhythm-led cardio that keeps your heart working.", image: images.aerobics, layout: "above", width: "23vw", inset: "4svh 0 0 0", crop: { position: "50% 40%", scale: 1.12 }, wipe: "down", drift: "y" },
+  { name: "Zumba", line: "Latin-inspired dance moves at workout pace.", image: images.zumba, layout: "over", width: "38vw", inset: "0 0 5svh 0", crop: { position: "50% 35%", scale: 1.15 }, wipe: "right", drift: "x" },
+  { name: "Dance Fitness", line: "Learn the routine and forget you are exercising.", image: images.dance, layout: "spine", width: "28vw", inset: "8svh 0 0 0", crop: { position: "50% 45%", scale: 1.2 }, wipe: "up", drift: "x" },
+  { name: "Yoga", line: "Breath, balance and range of motion.", image: images.yoga, layout: "above", width: "30vw", inset: "0 0 2svh 0", crop: { position: "50% 45%", scale: 1.05 }, wipe: "down", drift: "y" },
+  { name: "Nutrition Consulting", line: "Practical food habits that support your training.", image: images.nutrition, layout: "spine", width: "30vw", inset: "0 0 4svh 0", crop: { position: "50% 55%", scale: 1.05 }, wipe: "up", drift: "y" },
+  { name: "Youth Sports", line: "Movement skills and confidence for young athletes.", image: images.youth, layout: "below", width: "24vw", inset: "0 0 10svh 0", crop: { position: "50% 50%", scale: 1.1 }, wipe: "left", drift: "x" },
+  { name: "Adult Sports", line: "Games and drills that keep grown-ups quick and competitive.", image: images.adult, layout: "side", width: "44vw", inset: "6svh 0 0 0", crop: { position: "50% 40%", scale: 1.05 }, wipe: "right", drift: "y" },
 ];
 
 export const gallery = {
-  main: "/images/floor.jpg",
-  layers: ["/images/rig.jpg", "/images/chalk.jpg", "/images/kettlebells.jpg", "/images/ropes.jpg"],
+  main: { image: images.interiorWide, alt: "The GYM64 training floor with machines and open space" },
+  layers: [
+    { image: images.equipment, alt: "Dumbbells, kettlebells and a jump rope on the gym floor" },
+    { image: images.crossfitArea, alt: "CrossFit rig with climbing ropes and gymnastic rings" },
+    { image: images.group, alt: "Members training together in a group workout" },
+    { image: images.coaching, alt: "A coach guiding members through a group session" },
+  ],
 };
 
 export const reasons = [
@@ -50,4 +74,10 @@ export const reasons = [
   { title: ["Friendly and", "positive", "atmosphere"], line: "Start where you are. You are welcome here, and every rep counts." },
 ];
 
-export const community = ["/images/community1.jpg", "/images/community2.jpg", "/images/community3.jpg", "/images/community4.jpg"];
+/** One background photo for each value row in the community section. */
+export const community = [
+  { image: images.group, alt: "Members working out side by side", position: "50% 30%" },
+  { image: images.coaching, alt: "A trainer supporting a member during a class", position: "50% 50%" },
+  { image: images.group, alt: "A busy group training session", position: "50% 70%" },
+  { image: images.coaching, alt: "Members training together under a coach", position: "40% 45%" },
+];

@@ -100,13 +100,14 @@ function Rig({ low, reduce, wrap, labels }: { low: boolean; reduce: boolean } & 
     const intro = 1 - Math.pow(1 - p, 4);
     // the camera drifts sideways and settles again as the hero title parts
     const sway = reduce ? 0 : Math.sin(Math.PI * stage.hero);
-    camera.position.set(sway * 0.9, sway * 0.35, 12);
+    // the camera drifts sideways and moves closer as the hero scrolls away
+    camera.position.set(sway * 0.9, sway * 0.35, 12 - sway * 2.2);
     camera.lookAt(0, 0, 0);
     camera.updateMatrixWorld();
     const r = slot.getBoundingClientRect();
     const d = slot.dataset;
     const narrow = w < 1024;
-    const unit = (2 * 12 * Math.tan(THREE.MathUtils.degToRad(15))) / h;
+    const unit = (2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(15))) / h;
     const hero = "hero" in d ? stage.hero : 0;
     const explode = d.rzNarrow !== undefined ? stage.explode : 0;
     const flatten = 1 - explode * (narrow ? 0 : 0.55); // lie flatter so the exploded parts use the full width
@@ -235,10 +236,11 @@ function Rig({ low, reduce, wrap, labels }: { low: boolean; reduce: boolean } & 
 
   return (
     <>
-      <ambientLight intensity={0.25} />
-      <directionalLight ref={key} position={[4, 5, 6]} intensity={2.2} color="#ffd9b0" />
-      <directionalLight position={[-6, 0, 3]} intensity={0.7} color="#7fa6ff" />
-      <directionalLight ref={rim} position={[-2, 3, -5]} intensity={2.5} color="#c5ff35" />
+      <ambientLight intensity={0.22} />
+      {/* warm ember key light from one side, soft white top light, cobalt rim light from the other */}
+      <directionalLight ref={key} position={[5, 4, 5]} intensity={2.4} color="#ff9a5a" />
+      <directionalLight position={[0, 7, 2]} intensity={1.2} color="#fff7ee" />
+      <directionalLight ref={rim} position={[-6, 2, -4]} intensity={2.6} color="#2f5bff" />
       <group ref={holder}>
         <group ref={spin}>
           <Dumbbell ref={bell} low={low} />
@@ -250,19 +252,18 @@ function Rig({ low, reduce, wrap, labels }: { low: boolean; reduce: boolean } & 
         </group>
       )}
       <points ref={dust} geometry={dustGeo.ambient}>
-        <pointsMaterial size={0.035} map={dustGeo.sprite} color="#f2efe8" transparent opacity={0.28} depthWrite={false} />
+        <pointsMaterial size={0.035} map={dustGeo.sprite} color="#f3ede3" transparent opacity={0.28} depthWrite={false} />
       </points>
       <points ref={burst} geometry={dustGeo.blast} visible={false} frustumCulled={false}>
-        <pointsMaterial size={0.17} map={dustGeo.sprite} color="#f2efe8" transparent depthWrite={false} />
+        <pointsMaterial size={0.17} map={dustGeo.sprite} color="#f3ede3" transparent depthWrite={false} />
       </points>
       <Environment resolution={low ? 128 : 256} frames={1}>
-        <color attach="background" args={["#0a0c10"]} />
-        <Lightformer form="rect" intensity={3.2} color="#ffe0bd" position={[4, 4, 4]} scale={[5, 3, 1]} target={[0, 0, 0]} />
-        <Lightformer form="rect" intensity={1.4} color="#9db8ff" position={[-6, 1, 2]} scale={[3, 5, 1]} target={[0, 0, 0]} />
-        <Lightformer form="rect" intensity={2.6} color="#c5ff35" position={[-3, 2, -5]} scale={[6, 0.6, 1]} target={[0, 0, 0]} />
-        <Lightformer form="rect" intensity={2} color="#ffffff" position={[0, 5, -1]} scale={[8, 1, 1]} target={[0, 0, 0]} />
+        <color attach="background" args={["#0b1026"]} />
+        <Lightformer form="rect" intensity={4} color="#ff9a5a" position={[4, 3, 4]} scale={[5, 3, 1]} target={[0, 0, 0]} />
+        <Lightformer form="rect" intensity={2.6} color="#2f5bff" position={[-6, 1, 2]} scale={[3, 5, 1]} target={[0, 0, 0]} />
+        <Lightformer form="rect" intensity={2.8} color="#ffffff" position={[0, 5, -1]} scale={[8, 1, 1]} target={[0, 0, 0]} />
         <Lightformer form="rect" intensity={0.7} color="#ffffff" position={[0, -1, 7]} scale={[9, 0.7, 1]} target={[0, 0, 0]} />
-        <Lightformer form="ring" intensity={1.5} color="#ffffff" position={[7, -1, -2]} scale={2} target={[0, 0, 0]} />
+        <Lightformer form="ring" intensity={1.4} color="#ff5a1f" position={[7, -1, -2]} scale={2} target={[0, 0, 0]} />
       </Environment>
     </>
   );
@@ -297,8 +298,8 @@ export default function Scene({ low, reduce, onReady, onFail }: { low: boolean; 
         </Canvas>
       </div>
       {pillars.map((p, i) => (
-        <div key={p} ref={(el) => { labels.current[i] = el; }} className="label absolute left-0 top-0 flex items-center gap-2 whitespace-nowrap bg-void/75 px-2 py-1 opacity-0 motion-reduce:hidden">
-          <span className="size-1.5 bg-volt" />{p}
+        <div key={p} ref={(el) => { labels.current[i] = el; }} className="label absolute left-0 top-0 flex items-center gap-2 whitespace-nowrap bg-midnight/75 px-2 py-1 opacity-0 motion-reduce:hidden">
+          <span className="size-1.5 bg-ember" />{p}
         </div>
       ))}
     </div>
